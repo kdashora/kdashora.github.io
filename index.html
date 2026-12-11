@@ -1,998 +1,384 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
-
-    <!--- basic page needs
-    ================================================== -->
-    <meta charset="utf-8">
-    <title>Kushagra Dashora</title>
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <!-- mobile specific metas
-    ================================================== -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- CSS
-    ================================================== -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/vendor.css">
-
-    <!-- script
-    ================================================== -->
-    <script src="js/modernizr.js"></script>
-    <script defer src="js/fontawesome/all.min.js"></script>
-
-    <!-- favicons
-    ================================================== -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="manifest" href="favicon.png">
-    <link rel='mask-icon' href="favicon.png" >
-    <link rel="icon" sizes="192x192" href="favicon.png"> 
-    <link rel="icon" sizes="128x128" href="favicon.png">
-    <link rel="apple-touch-icon" sizes="128x128" href="favicon.png">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kushagra Dashora — Robotics hardware engineer</title>
+  <meta name="description" content="Kushagra Dashora is a robotics hardware engineer in the Bay Area working on PCB design, embedded systems and robot integration. ASU Robotics Engineering, Summa Cum Laude.">
+  <meta name="author" content="Kushagra Dashora">
+  <meta name="theme-color" content="#0f3a2c">
+  <meta property="og:title" content="Kushagra Dashora — Robotics hardware engineer">
+  <meta property="og:description" content="PCB design, embedded systems and robot integration. Projects, experience and contact.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kdashora.github.io/">
+  <meta property="og:image" content="https://kdashora.github.io/assets/media/bike-pcb.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
 
-<style>
-    .highlight-conference {
-        color: #f26b38; /* Change this hex code to match your site's accent color */
-        font-weight: 600;
-    }
-</style>
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="#top" aria-label="Kushagra Dashora, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7v18M8 16l8-8M11 13l6 12M18 8h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Kushagra Dashora</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+      <span class="sr-only">Menu</span><i></i><i></i>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-small" href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </header>
 
-<body id="top">
-
-
-    <!-- preloader
-    ================================================== -->
-    <div id="preloader">
-        <div id="loader" class="dots-fade">
-            <div></div>
-            <div></div>
-            <div></div>
+  <main id="top">
+    <!-- HERO: live circuit board -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="board" aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy wrap">
+        <h1 id="hero-title" class="hero-title"><span>Kushagra</span> <span>Dashora</span></h1>
+        <p class="hero-lede">Robotics hardware engineer. I design the circuit boards, wiring and control systems that make robots work, from schematic to the factory floor.</p>
+        <p class="hero-now"><span class="led" aria-hidden="true"></span>Now: Robotics Hardware Intern at Opalin, Redwood City</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:kushagra.dashora1112@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="#projects">See projects</a>
         </div>
+      </div>
+      <p class="hero-hint" aria-hidden="true"><span class="hint-fine">Move across the board to probe it. Click to send a signal.</span><span class="hint-touch">Tap the board to send a signal.</span></p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <figure class="about-photo">
+          <img src="assets/media/portrait.jpg" alt="Kushagra in ASU graduation regalia beside a fountain" width="733" height="1100" loading="lazy">
+        </figure>
+        <div class="about-text">
+          <h2 id="about-title" class="h2">From first principles to finished boards</h2>
+          <p class="lead">I graduated Summa Cum Laude in Robotics Engineering from Arizona State University in May 2026, and I'm now designing robot electronics in the Bay Area.</p>
+          <p>My work sits where electrical, embedded and mechanical meet. I've laid out mixed-signal boards for a myoelectric prosthetic, driven electromagnet coils for magnetic micro-robots at Mayo Clinic, and built a PLC and SCADA controlled robot cell for Wisk Aero. I like knowing why a circuit behaves the way it does, and I'm happiest with a scope probe in one hand and a schematic in the other.</p>
+          <p>I'm also an NAE Grand Challenges Scholar, which shaped how I pick problems: engineering that helps people, built so it can actually ship.</p>
+
+          <dl class="skills">
+            <div><dt>Hardware</dt><dd>Altium Designer, KiCad, Cadence, mixed-signal layout, oscilloscopes, logic analyzers, waveform generators, soldering</dd></div>
+            <div><dt>Embedded</dt><dd>C/C++, ARM, ESP32, Microchip PIC, Infineon PSoC, Raspberry Pi, Jetson Nano, SPI, I2C, UART, MQTT</dd></div>
+            <div><dt>Robotics</dt><dd>ROS 2, Gazebo, RViz, OpenCV, PyTorch, PyBullet, MuJoCo, SLAM, FANUC SR-6iA, UR16e</dd></div>
+            <div><dt>Automation</dt><dd>Siemens S7-1215 PLC, Ignition SCADA, PROFINET</dd></div>
+            <div><dt>Design</dt><dd>SolidWorks, Fusion 360, Simulink, MATLAB, Python, Docker</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 id="exp-title" class="h2">Experience</h2>
+        <ol class="timeline" id="timeline">
+          <li class="tl-item">
+            <p class="tl-date">Nov 2026 – now</p>
+            <div class="tl-body">
+              <h3>Robotics Hardware Intern</h3>
+              <p class="tl-org">Opalin, Redwood City</p>
+              <p>Electrical work, systems integration and PCB design for robotic systems. Each board starts from a specific need or problem in the company, and I take it from requirements through schematic and layout.</p>
+              <ul class="tags"><li>PCB design</li><li>Systems integration</li><li>Robot electronics</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">Senior capstone, 2026</p>
+            <div class="tl-body">
+              <h3>Automated battery sorting cell for Wisk Aero</h3>
+              <p class="tl-org">EGR 402 capstone, Arizona State University</p>
+              <p>Built an automated cell for Wisk's factory: a FANUC SR-6iA robot coordinated by a Siemens S7-1215 PLC over PROFINET, with an Ignition SCADA interface for operators. Designed to ANSI B11.19, ISO 9283 and IEC 61784, and reached 94.5% reliability in testing.</p>
+              <ul class="tags"><li>PLC</li><li>SCADA</li><li>Industrial robotics</li><li>Machine safety</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">Apr – Aug 2025</p>
+            <div class="tl-body">
+              <h3>Undergraduate Research Assistant</h3>
+              <p class="tl-org">BIRTH Lab with Mayo Clinic Arizona</p>
+              <p>Worked on a modular magnetic miniature (M3) robot for minimally invasive thrombectomy. The robots carry no electronics, so everything lives in the external drive: I validated coil current tracking, switching overshoot, ripple and flyback handling on the scope, and traced intermittent telemetry faults to physical connections. Also built robots from 3D-printed molds, ran FEA for design optimization, and helped integrate vision tracking with a UR16e arm.</p>
+              <ul class="tags"><li>Coil drive</li><li>Hardware bring-up</li><li>FEA</li><li>Vision tracking</li></ul>
+            </div>
+            <img class="tl-img" src="assets/media/m3-robot.jpg" alt="Magnetic robot test rig with electromagnets and tubing" width="800" height="600" loading="lazy">
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">2023 – 2026</p>
+            <div class="tl-body">
+              <h3>Engineering Tutor</h3>
+              <p class="tl-org">Arizona State University</p>
+              <p>Taught for 500+ hours across Calculus I–III, physics, embedded systems, electrical systems and advanced CAD, and worked with a 100+ person team on curriculum and practice material.</p>
+            </div>
+            <img class="tl-img" src="assets/media/tutoring.jpg" alt="Kushagra at a whiteboard covered in calculus" width="1200" height="927" loading="lazy">
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">May 2023 – May 2025</p>
+            <div class="tl-body">
+              <h3>Co-President, Fulton Ambassadors</h3>
+              <p class="tl-org">Ira A. Fulton Schools of Engineering</p>
+              <p>Co-led the organization that represents Fulton Engineering to prospective students, donors and industry partners. Ran campus tour logistics and recruitment, and received Legacy of the Year for the lasting effect on the group.</p>
+            </div>
+            <img class="tl-img" src="assets/media/fulton-ambassadors.jpg" alt="Fulton Ambassadors executive board at a formal event" width="1200" height="900" loading="lazy">
+          </li>
+          <li class="tl-item">
+            <p class="tl-date">May – Dec 2023</p>
+            <div class="tl-body">
+              <h3>Founder and Co-President, LoopLink</h3>
+              <p class="tl-org">Arizona State University</p>
+              <p>Started a research club on making Hyperloop technology cheaper and more practical, and built the team that ran its first design studies.</p>
+            </div>
+            <img class="tl-img" src="assets/media/looplink.jpg" alt="LoopLink team standing at their club fair table" width="1200" height="900" loading="lazy">
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects" aria-labelledby="proj-title">
+      <div class="wrap">
+        <div class="proj-head">
+          <h2 id="proj-title" class="h2">Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="hw">Hardware and embedded</button>
+            <button type="button" aria-pressed="false" data-filter="ai">Robotics and AI</button>
+            <button type="button" aria-pressed="false" data-filter="mech">Mechanical</button>
+          </div>
+        </div>
+
+        <div class="proj-grid" id="proj-grid">
+          <article class="proj proj-wide" data-cat="ai">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><video muted loop playsinline preload="none" poster="assets/media/vgn.jpg" data-src="assets/media/vgn.mp4"></video></div>
+              <div class="proj-info">
+                <p class="proj-ctx">Perception in Robotics, Spring 2026</p>
+                <h3>Adaptive Volumetric Grasping Network</h3>
+                <p>A per-scene policy that replaces a grasping network's hand-tuned threshold, without retraining the network.</p>
+                <p class="proj-stat"><strong>87.8%</strong> grasp success on block piles, up 2.1 points</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>VGN-Adaptive replaces the fixed confidence threshold inside a state-of-the-art robotic grasping network. It extracts 13 real-time features from the network's quality volume and feeds them to a lightweight MLP that picks the best threshold for each scene. A feasibility-aware grasp re-ranker and a dynamic fallback rule complete the system. My part was the adaptive MLP threshold predictor.</p>
+              <ul class="facts">
+                <li><strong>87.8%</strong> success on geometric block piles vs 85.7% baseline</li>
+                <li><strong>Best</strong> success rate and lowest variance (±0.5%) on 120 unseen real-world objects</li>
+                <li><strong>Zero</strong> retraining of the underlying network</li>
+              </ul>
+              <ul class="tags"><li>PyTorch</li><li>PyBullet</li><li>Grasp planning</li></ul>
+              <p class="links"><a href="https://drive.google.com/file/d/1C_MxxOB9ogyl9h1FtZFUXKUh7VPenbok/view?usp=drive_link" target="_blank" rel="noopener">Read the report</a><a href="https://github.com/kdashora/vgn-adaptive-threshold" target="_blank" rel="noopener">View code on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="hw">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/prosthetic.jpg" alt="3D-printed myoelectric prosthetic hand gripping a person's hand" width="642" height="406" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">EPICS at ASU, 2023 – 2024</p>
+                <h3>Devils Prosthetics</h3>
+                <p>A low-cost 3D-printed myoelectric arm. I co-led the project and owned the electrical design.</p>
+                <p class="proj-stat"><strong>30%</strong> less analog sensor noise</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>Surface EMG sensors pick up muscle signals from the residual limb, and a microcontroller turns them into servo-driven finger movements. As Electrical Design Lead I designed the full electrical architecture: signal amplification, filtering, and motor control. I laid out the mixed-signal PCBA in Altium, tuned it for parasitic capacitance, and cut analog noise by 30% through failure-modes analysis and EMI management. I also contributed to the mechanical CAD in SolidWorks.</p>
+              <ul class="facts">
+                <li><strong>85%+</strong> gesture recognition accuracy</li>
+                <li><strong>Under $3,000</strong> prototype budget, backed by a $12K grant</li>
+                <li><strong>Impact Award</strong> and Most Innovative Team Award</li>
+              </ul>
+              <ul class="tags"><li>Altium</li><li>EMG</li><li>Mixed-signal PCB</li><li>SolidWorks</li></ul>
+              <p class="links"><a href="https://sites.google.com/asu.edu/devil-prosthetics/home?authuser=0" target="_blank" rel="noopener">Visit the project site</a></p>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="hw">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/bike-pcb.jpg" alt="Green custom PCB layout for the bicycle lighting system" width="1194" height="1200" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">EGR 304, Fall 2024</p>
+                <h3>Automated bicycle indicator lights</h3>
+                <p>Turn signals that react to how the bike is moving, on a custom PCB with a PSoC microcontroller.</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>A gyroscope detects turns and swings a servo-mounted LED to signal direction, while a stepper-driven light adds visibility during maneuvers. I wrote the PSoC firmware and designed the custom PCB, with an eye on low power draw, modularity and reliability.</p>
+              <ul class="tags"><li>PSoC</li><li>Firmware</li><li>Custom PCB</li><li>Sensors</li></ul>
+              <p class="links"><a href="https://drive.google.com/file/d/1fOTs6w3MJPwlaTmr1b5L5Rp5iKRYK8zX/view?usp=sharing" target="_blank" rel="noopener">Read the report</a></p>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="hw">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/weather-station.jpg" alt="Kushagra and teammates demonstrating the weather station at the ASU Innovation Showcase" width="1400" height="933" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">EGR 314, Spring 2025</p>
+                <h3>Automated weather station</h3>
+                <p>Remote sensors stream to a live web dashboard over MQTT, on a custom ESP32-S3 board.</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>I built the MQTT server on an ESP32-S3-WROOM-1-N4 to move data efficiently from remote sensors, designed my subsystem's PCB around an AP63203 3.3 V buck regulator, and built the full-stack dashboard showing temperature, humidity and pressure in real time.</p>
+              <ul class="tags"><li>ESP32-S3</li><li>MQTT</li><li>Power design</li><li>IoT</li></ul>
+              <p class="links"><a href="https://egr314-2025-s-306.github.io/EGR314-Team306/" target="_blank" rel="noopener">Visit the project site</a></p>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="ai">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/prism.jpg" alt="PRISM inventory dashboard showing robot task summaries" width="1400" height="745" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">Devils Invent with Honeywell, 2025</p>
+                <h3>PRISM multi-robot inventory</h3>
+                <p>Autonomous robots that track inventory with ArUco markers instead of RFID. Took 2nd place.</p>
+                <p class="proj-stat"><strong>60%</strong> less manual tracking time</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>PRISM automates inventory tracking in changing industrial spaces. ArUco-based localization lets the robots detect items and coordinate in real time, and a custom dashboard shows live updates and analytics.</p>
+              <ul class="facts">
+                <li><strong>95%</strong> item identification accuracy in testing</li>
+                <li><strong>60%+</strong> reduction in manual tracking time</li>
+                <li><strong>2nd place</strong> and $5K at Devils Invent</li>
+              </ul>
+              <ul class="tags"><li>Multi-robot</li><li>ArUco</li><li>Computer vision</li></ul>
+              <p class="links"><a href="https://docs.google.com/presentation/d/1MH-UhoJa6Vwfprh2UvzXtBAeb3WUek_1/edit?usp=sharing&amp;ouid=108000912523850248335&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">View the presentation</a></p>
+            </div>
+          </article>
+
+          <article class="proj proj-wide proj-full" data-cat="ai">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><video muted loop playsinline preload="none" poster="assets/media/gesture-gantry.jpg" data-src="assets/media/gesture-gantry.mp4"></video></div>
+              <div class="proj-info">
+                <p class="proj-ctx">Devils Invent with Los Alamos National Laboratory, 2025</p>
+                <h3>Gesture-controlled arm and gantry</h3>
+                <p>Operators move a robotic arm inside a glovebox with hand gestures, keeping their hands out of hazardous material.</p>
+                <p class="proj-stat"><strong>92%</strong> recognition accuracy, under 300 ms response</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>We built a MediaPipe hand-gesture recognizer that drives a robotic arm across a gantry for remote material handling. I integrated the recognition pipeline with the arm's control logic so it could move precisely, in real time, across the gantry's full range.</p>
+              <ul class="tags"><li>MediaPipe</li><li>Controls</li><li>Gantry</li></ul>
+            </div>
+          </article>
+
+          <article class="proj proj-half" data-cat="mech">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/rover.jpg" alt="CAD render of the Mars rover with robotic arm" width="1400" height="676" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">Sun Devil Robotics Club, Fall 2023</p>
+                <h3>Mars rover robotic arm</h3>
+                <p>Co-led the arm sub-team for the University Rover Challenge.</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>We designed a light but robust multi-DOF arm with interchangeable end-effectors and efficient actuation, built for precise manipulation in the field. I coordinated with the other sub-teams to integrate the arm with the rover's systems.</p>
+              <ul class="tags"><li>Kinematics</li><li>Actuation</li><li>Team lead</li></ul>
+              <p class="links"><a href="https://github.com/sundevilrobotics" target="_blank" rel="noopener">Sun Devil Robotics on GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="proj proj-half" data-cat="mech">
+            <button class="proj-open" type="button" aria-haspopup="dialog">
+              <div class="proj-media"><img src="assets/media/cheme-car.jpg" alt="Clear acrylic ChemE car chassis with thermoelectric reactor" width="1200" height="900" loading="lazy"></div>
+              <div class="proj-info">
+                <p class="proj-ctx">ChemE Car at ASU, Spring 2023</p>
+                <h3>Fueled Feline</h3>
+                <p>A small car powered by thermoelectric generators. 2nd prize at the AIChE regional at UCSD.</p>
+              </div>
+            </button>
+            <div class="proj-detail" hidden>
+              <p>The car runs on thermoelectric generators across a 100 °C temperature difference. As Design Lead I oversaw the physical car, the reactor, the SolidWorks model and the engineering design packet.</p>
+              <ul class="tags"><li>SolidWorks</li><li>Thermoelectrics</li><li>Design lead</li></ul>
+              <p class="links"><a href="https://cheme-car-asu.github.io/" target="_blank" rel="noopener">Visit the team site</a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cad">
+          <h3 class="h3">CAD and simulation studies</h3>
+          <div class="cad-strip">
+            <figure><video muted loop playsinline preload="none" poster="assets/media/cad-spring.jpg" data-src="assets/media/cad-spring.mp4"></video><figcaption>Spring tightening mechanism</figcaption></figure>
+            <figure><video muted loop playsinline preload="none" poster="assets/media/cad-bezel.jpg" data-src="assets/media/cad-bezel.mp4"></video><figcaption>Bluetooth bezel</figcaption></figure>
+            <figure><video muted loop playsinline preload="none" poster="assets/media/cad-f1.jpg" data-src="assets/media/cad-f1.mp4"></video><figcaption>F1 car aerodynamics</figcaption></figure>
+            <figure><video muted loop playsinline preload="none" poster="assets/media/cad-thermal.jpg" data-src="assets/media/cad-thermal.mp4"></video><figcaption>Thermal stress</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOGNITION -->
+    <section class="section recognition" id="recognition" aria-labelledby="rec-title">
+      <div class="wrap">
+        <h2 id="rec-title" class="h2">Recognition</h2>
+        <div class="rec-grid">
+          <div>
+            <h3 class="h3">Awards</h3>
+            <ul class="rec-list">
+              <li><span class="rec-yr">2026</span><div><strong>Summa Cum Laude</strong><p>B.S. Robotics Engineering, Arizona State University. Dean's List every semester.</p></div></li>
+              <li><span class="rec-yr">2024, 2025</span><div><strong>Outstanding Undergraduate Student Leader of the Year</strong><p>ASU Pitchfork Awards, two years running.</p></div></li>
+              <li><span class="rec-yr"></span><div><strong>Legacy of the Year</strong><p>Fulton Ambassadors, for sustained leadership and growth in student recruitment.</p></div></li>
+              <li><span class="rec-yr"></span><div><strong>Impact Award and Most Innovative Team</strong><p>Devils Prosthetics, EPICS at ASU.</p></div></li>
+              <li><span class="rec-yr">NAE</span><div><strong>Grand Challenges Scholar</strong><p>National Academy of Engineering program. <a href="https://kdashora.github.io/Kushagra_GCSP/">See my GCSP portfolio</a></p></div></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="h3">Competitions</h3>
+            <ul class="rec-list">
+              <li><span class="rec-yr">2025</span><div><strong>Devils Invent, Honeywell — 2nd place</strong><p>QA and smart inventory management with a multi-robot system.</p></div></li>
+              <li><span class="rec-yr">2025</span><div><strong>Devils Invent, Los Alamos</strong><p>Gesture-based robotic arm and gantry.</p></div></li>
+              <li><span class="rec-yr">2024</span><div><strong>Devils Invent, Honeywell — 3rd place</strong><p>Multi-robot system for delivery.</p></div></li>
+              <li><span class="rec-yr"></span><div><strong>Spacehacks — 2nd place</strong><p>Smart city algorithm.</p></div></li>
+              <li><span class="rec-yr"></span><div><strong>Hacks for Humanity — Best Team Player</strong><p>Job platform for people who were previously incarcerated.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" class="contact-title">Building robots?<br>Let's talk.</h2>
+        <p class="lead">I'm looking for electrical, embedded and robotics hardware roles in California. The fastest way to reach me is email.</p>
+        <div class="contact-email">
+          <a href="mailto:kushagra.dashora1112@gmail.com" class="email-link">kushagra.dashora1112@gmail.com</a>
+          <button type="button" class="btn btn-ghost btn-small" id="copy-email" data-email="kushagra.dashora1112@gmail.com">Copy email</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/kushagra-dashora/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/kdashora" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank" rel="noopener">Résumé</a></li>
+          <li><a href="tel:+16026321229">+1 602-632-1229</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>© 2026 Kushagra Dashora</p><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="modal-close"><span class="sr-only">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <p class="proj-ctx" id="modal-ctx"></p>
+        <h3 id="modal-title"></h3>
+        <div id="modal-content"></div>
+      </div>
     </div>
+  </dialog>
 
-
-    <!-- header
-    ================================================== -->
-    <header class="s-header">
-
-        <!-- <div class="s-header__logo">
-            <a href="index.html">
-                <img src="images/logo.svg" alt="Homepage">
-            </a>
-        </div> -->
-
-        <div class="s-header__content">
-    
-            <nav class="s-header__nav-wrap">
-                <ul class="s-header__nav">
-                    <li><a class="smoothscroll" href="#hero" title="Intro">Home</a></li>
-                    <li><a class="smoothscroll" href="#about" title="About">About</a></li>
-                    <li><a class="smoothscroll" href="#services" title="Services">Experience</a></li>
-                    <li><a class="smoothscroll" href="#portfolio" title="Works">Projects</a></li>
-                    <li><a class="smoothscroll" href="#GCSP" title="Works">GCSP</a></li>
-                </ul>
-            </nav> <!-- end s-header__nav-wrap -->
-
-            <a href="#contact" class="btn btn--primary btn--small smoothscroll">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"></svg>
-                <i class="fas fa-paper-plane"></i>
-                Get In Touch
-            </a>
-
-        </div> <!-- end header-content -->
-
-        <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
-
-    </header> <!-- end s-header -->
-
-
-    <!-- hero
-    ================================================== -->
-    <section id="hero" class="s-hero target-section">
-
-        <div class="s-hero__bg">
-            <div class="gradient-overlay"></div>
-        </div>
-
-        <div class="row s-hero__content">
-            <div class="column">
-
-                <h1>Kushagra Dashora</h1>
-                <div class="s-hero__content-about">
-
-                    <p>
-                    Robotics Engineering Graduate <br>
-                    from Arizona State University  <br>
-                    </p>
-    
-                    <footer>
-                        <div class="s-hero__content-social">
-                            <a href='https://www.linkedin.com/in/kushagra-dashora/' target="_blank"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                            <a href="mailto:kushagra.dashora1112@gmail.com" target="_blank"><i class="fab fa-envelope" aria-hidden="true"></i></a>
-                        </div>
-                    </footer>
-                </div>
-
-            </div>
-        </div>
-
-
-
-        <div class="s-hero__scroll">
-            <a href="#about" class="s-hero__scroll-link smoothscroll">
-                Scroll Down
-            </a>
-        </div>
-
-    </section> <!-- end s-hero -->
-
-
-    <!-- about
-    ================================================== -->
-    <section id="about" class="s-about">
-
-        <div class="horizontal-line"></div>
-
-        <div class="row">
-            <div class="column large-12">
-
-                <div class="section-title" data-num="01" data-aos="fade-up">
-                    <h3 class="h6">About me</h3>
-                </div>
-
-            </div>
-
-            <div class="column large-6 w-900-stack s-about__intro-text">
-                <h1 class="display-1" data-aos="fade-up">
-                    Robotics and Automation Engineer with NAE recognition, award-winning leadership and cross domain expertise in intelligent automation systems
-                </h1>
-
-                <p class="lead" data-aos="fade-up">
-                    I hold a <span class="highlight-conference">Bachelor’s in Robotics Engineering</span> from ASU (Summa Cum Laude), specializing in software, control systems, and system 
-                    integration. My experience spans developing myoelectric prosthetics and designing automated battery sorting systems for <span class="highlight-conference">Wisk Aero factory 
-                    automation</span>. Grounded in a first-principles understanding of the physics and mathematics that govern <span class="highlight-conference">complex robotic systems</span>, 
-                    I have sharpened my expertise through undergraduate research at Mayo Clinic and award-winning engineering leadership. I am currently seeking full-time roles to deploy 
-                    next-generation <span class="highlight-conference">intelligent systems</span>.
-                </p>                
-                
-            </div>
-
-            <div class="column large-6 w-900-stack s-about__photo-block">
-                <div class="s-about__photo" data-aos="fade-up"></div>
-            </div>
-        </div>
-
-        <div class="row h-add-half-bottom" data-aos="fade-up">
-            <div class="column large-6 tab-12" data-aos="fade-up">
-                <h3 data-aos="fade-up" >Skills</h3>
-                <ul class="stats-tabs" data-aos="fade-up">
-
-                    <li> Languages: Python, C/C++, HTML, MATLAB, Docker </li>
-                    <li> FrameWorks: ROS2(Gazebo), RViz, OpenCV, PyTorch, PyBullet, Mujoco, SLAM, VGN </li>
-                    <li> Design &amp; Modelling Tools: Solidworks, Fusion 360, Simulink, Ignition SCADA </li>
-                    <li> Embedded Systems: KiCAD, Cadence, Altium Designer, MPLab, Cypress </li>
-                    <li> microcontroller: ESP32, Microchip PIC, Arduino, Raspberry Pi 4, Infineon PSoC, Jetson Nano, Siemens 1215 PLC </li>
-                    <li> Industrial Robots: FANUC SR6iA, Universal Robot UR16e </li>
-                    <li> Lab Instrumentation: Oscilloscopes, Soldering, Multimeters, Waveform Generators </li>
-                    <li></li>
-                </ul>
-
-                <h4 data-aos="fade-up" >Hackathons/Design Challenges</h4>
-                <p data-aos="fade-up"> 
-                    Contributed in multiple Fast paced, Weekend long Design sprint for real-world challenges winning over $10,000:</br>
-                    Spacehacks<span class="highlight-conference">(2nd Place)</span>: Honorable Mention for a Smart City Algorithm</br>
-                    Hacks for Humanity<span class="highlight-conference">(Best Team Player)</span>: Job Platform for Previously Incarcerated</br>
-                    Devils Invent by Los Alamos: Gesture based Robotic Arm and Gantry System</br>
-                    Devils Invent by Honeywell 2024<span class="highlight-conference">(3rd Place)</span>: Multi Robot System for Delivery</br>
-                    Devils Invent by Honeywell 2025<span class="highlight-conference">(2nd Place)</span>: QA and Smart Inventory Management
-                </p>     
-            
-        </div>
-
-        <div class="column large-6 tab-12" data-aos="fade-up">
-
-            <h3 data-aos="fade-up">Accolades</h3>
-            <dl class="dictionary-style" data-aos="fade-up">
-                <dt><strong>Outstanding Undergraduate Student Leader Of The Year Award </strong></dt>
-                <p>
-                    <small>April 2023/2024</small>
-                    <br>
-                    Outstanding Undergraduate Student Leader of the Year at ASU’s Pitchfork
-                    Awards for two consecutive years (2024 & 2025), in recognition of my
-                    leadership, innovation, and impact across the university community.
-                </p>
-                
-                <dt><strong>Legacy Of The Year </strong></dt>
-                <p>
-                    Awarded Legacy of the Year for sustained leadership and transformative contributions 
-                    to the Fulton Ambassadors, recognizing a lasting positive impact on the
-                    organization's growth and student recruitment efforts.
-                </p>
-
-                <dt><strong>Dean's List </strong></dt>
-                <p>
-                    Made to the Fulton Schools of Engineering Dean's 
-                    List during every semester of college.
-                </p>
-            </dl>
-            
-            <p>
-                <a class="btn h-full-width" href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank">My Resume</a>
-            </p>
-           
-
-    </div>
-
-    </section> <!-- end s-about -->
-
-
-    <!-- Experiences
-    ================================================== -->
-    <section id="services" class="s-services">
-
-        <div class="row">
-            <div class="column large-12">
-                <div class="section-title" data-num="02" data-aos="fade-up">
-                    <h3 class="h6">Work Experience</h3>
-                </div>
-            </div>
-            <div class="column large-6 w-900-stack">
-                <h1 class="display-1" data-aos="fade-up">
-                    My Positions
-                </h1>
-            </div>
-            <div class="column large-6 w-900-stack">
-                <p class="lead" data-aos="fade-up">
-                Robotics Student with experience of working with Prosthetics, Skilled in Automation,
-                Robotics and science.
-                </p>
-            </div>
-        </div>
-
-        <div class="row s-portfolio__list block-large-1-2 block-tab-full collapse" style="align-items: flex-start;">
-            <!-- Left Column: Text -->
-            <div class="column large-6 w-900-stack s-about__intro-text">
-                <h3 class="item-title" data-aos="fade-up">Undergraduate Research Assistant</h3>
-                <p>April 2025 - August 2025 || Bio-inspired Robotics Technology and Healthcare Lab X Mayo Clinic</p>
-                <p data-aos="fade-up">
-                    As a <span class="highlight-conference">Research Assistant</span>, I contributed to the development of a 
-                    <span class="highlight-conference">Modular Magnetic Miniature (M3) Robot system</span> for minimally invasive 
-                    thrombectomy procedures. My focus was on optimizing the design to make the system as compact and precise 
-                    as possible, enabling it to navigate narrow, complex vessels for potential blood clot removal from 
-                    regions like the lower limbs and brain. I 3D printed molds to build M3 robots, supported design 
-                    optimization through <span class="highlight-conference">finite element analysis (FEA)</span>, and assisted in 
-                    integrating <span class="highlight-conference">vision tracking algorithms</span> to improve real-time control 
-                    and targeting accuracy within simulated vascular environments.
-                </p>
-            </div>
-
-            <!-- Right Column: Image -->
-            <div class="column large-6 w-900-stack s-about__photo-block">
-                <figure>
-                    <img src="images/portfolio/RA.png" alt="Research setup" style="width: 90%; height: 500px; margin-top: 0;" />
-                </figure>
-            </div>
-        </div>
-
-        <div class="row s-portfolio__list block-large-1-2 block-tab-full collapse">
-            <div class="column large-6 w-900-stack s-about__intro-text">
-            <h3 class="item-title" data-aos="fade-up"> Engineering Tutor</h3>
-            <p>Jan 2023 - Present || Arizona State University</p>
-            <p data-aos="fade-up">
-                I provided comprehensive guidance and support to students in various courses such as
-                Calculus 1,2,3, Advanced Physics, Embedded Systems, <span class="highlight-conference">Electrical Systems and Advanced CAD Modelling</span>, resulting 
-                in improved understanding and academic performance. Collaborating with a cross-functional team
-                of <span class="highlight-conference">over 100 individuals</span>, I developed curriculum materials and practice questions aligned with
-                course objectives, enhancing the learning experience. Throughout my journey,
-                I actively taught students for over 500 hours, employing effective instructional strategies in a conducive
-                learning environment.
-            </p>
-        </div>
-
-        <div class="column large-6 w-900-stack s-about__photo-block">
-            <br><br>
-            <figure>
-                <img src="images/portfolio/tutoring.jpg" alt="Tutoring session image" style="width: 100%; height: auto;" />
-            </figure>
-        </div>
-
-
-        <div class="row s-portfolio__list block-large-1-2 block-tab-full collapse">
-            <div class="column large-6 w-900-stack s-about__intro-text">
-            <h3 class="item-title"  data-aos="fade-up">Co-President Fulton Ambassadors</h3>
-            <p>May 2023 - May 2025 || Arizona State University</p> 
-                <p  data-aos="fade-up">
-                    Fulton Ambassadors is para-professional organisation that represents 
-                    Ira A. Fulton Schools of Engineering before the donors and industry partners.
-                    As a Co-President for Fulton Ambassadors, I collaborated closely with fellow members
-                    and the Executive Board, I played a key role in planning and executing campus tours
-                    for prospective students and their families. This involved <span class="highlight-conference">coordinating logistics, organizing
-                    tour schedules, and ensuring a seamless and informative experience for visitors</span>. Additionally,
-                    I actively participated in recruitment efforts, representing the Fulton Ambassadors at events and
-                    sharing firsthand insights into the college experience at Fulton Engineering.
-                </p>
-            </div>
-           
-            <div class="column large-6 w-900-stack s-about__photo-block">
-                <br><br>
-                <figure>
-                    <img src="images/portfolio/KD_FA.jpg" alt="Eboard image" style="width: 100%; height: auto;" />
-                </figure>
-            </div>
-        </div>
-
-        <div class="row s-portfolio__list block-large-1-2 block-tab-full collapse">
-            <div class="column large-6 w-900-stack s-about__intro-text">
-            <h3 class="item-title"  data-aos="fade-up">Co-President Looplink</h3>
-            <p>May 2023 - December 2023 || Arizona State University</p>
-                <p  data-aos="fade-up">
-                    As the <span class="highlight-conference">founder and Co-President</span> of LoopLink, a research-focused club dedicated to improving and cost-effectively
-                    advancing Hyperloop technology, I started a team for conducting an in-depth research, analyzing cutting-edge 
-                    technologies, and exploring innovative design approaches. By fostering collaboration and coordination, we aim to
-                    make Hyperloop more accessible and affordable.
-                </p>
-            </div>
-            
-            <div class="column large-6 w-900-stack s-about__photo-block">
-                <br><br>
-                <figure>
-                    <img src="images/portfolio/EBoard_Passport.jpg" alt="Passport Pic" style="width: 100%; height: auto;" />
-                </figure>
-            </div>
-        </div>
-        
-
-    </section> <!-- end s-services -->
-
-    <section id="portfolio" class="s-portfolio">
-
-        <div class="row s-porfolio__top">
-            <div class="column large-6 w-900-stack">
-                <div class="section-title" data-num="03" data-aos="fade-up">
-                    <h3 class="h6">My Projects</h3>
-                </div>
-            </div>
-            <div class="column large-6 w-900-stack">
-                <h1 class="display-1" data-aos="fade-up">
-                    Here are some of my projects I worked on:
-                </h1>
-            </div>
-        </div> <!-- end s-portfolio__top-->
-
-         <div class="row s-portfolio__list block-large-1-2 block-tab-full collapse">
-
-            <!-- Project 0 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Adaptive Volumetric Grasping Network</h5>
-                <small data-aos="fade-up">Spring 2026 | Perception in Robotics</small>
-                <p data-aos="fade-up">
-                    VGN-Adaptive is a scene-conditioned decision policy I designed to replace the hand-tuned confidence threshold inside a state-of-the-art robotic grasping network — without 
-                    retraining it. Rather than applying a fixed cutoff to every scene, the system extracts 13 real-time features from the network's quality volume and feeds them into a 
-                    lightweight MLP predictor that selects the optimal threshold per scene automatically. Combined with a feasibility-aware grasp re-ranker and a dynamic fallback rule, 
-                    the system achieved a <span class="highlight-conference">+2.1% improvement</span> in grasp success rate on geometric objects (87.8% vs. 85.7% baseline) and delivered the best success rate and lowest variance (±0.5%) 
-                    on <span class="highlight-conference">120 unseen real-world objects</span> — demonstrating generalization beyond the training distribution with zero retraining of the underlying network.
-                    <a href="https://drive.google.com/file/d/1C_MxxOB9ogyl9h1FtZFUXKUh7VPenbok/view?usp=drive_link" target="_blank">Project Report</a>
-
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/VGN_Simulation.gif" 
-                         alt="Grasp Animation"
-                         style="max-width: 100%; height: auto;" />
-
-                </figure>
-            </div>
-
-            <!-- Project 1 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">  Precision Robotic Inspection and Supply Management (PRISM)</h5>
-                <small data-aos="fade-up">Spring 2025 | Devils Invent - Honeywell</small>
-                <p data-aos="fade-up">
-                    <span class="highlight-conference">PRISM</span> is a multi-robot system I designed to automate inventory tracking in dynamic industrial settings. Using ArUco marker-based localization instead of RFID,
-                    the system enables <span class="highlight-conference">real-time object detection and coordination between autonomous bots</span>. PRISM reduced manual tracking time by over 60% and achieved 95%
-                    accuracy in item identification across test scenarios. The system integrates seamlessly with a custom-built digital dashboard, providing live updates and
-                    analytics for streamlined inventory management.
-                    
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/Prism_moneywell.jpg"
-                         srcset="images/portfolio/Prism_moneywell.jpg 1000w, images/portfolio/Prism_moneywell.jpg 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="Prism_moneywell">
-                </figure>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Automated Weather Station</h5>
-                <small data-aos="fade-up">Spring 2025 | EGR314 @ASU</small>
-                <p data-aos="fade-up">
-                    For my Embedded Systems Design class, I developed an automated weather station that
-                    collects real-time environmental data and displays it on a live web dashboard. My role
-                    focused on building the <span class="highlight-conference">MQTT server using the ESP32-S3-WROOM-1-N4 module</span> to handle
-                    efficient data transmission from remote sensors. I also designed and deployed the
-                    full-stack weather dashboard, enabling users to monitor temperature, humidity,
-                    and atmospheric pressure in real time through a clean, responsive interface. This
-                    project emphasized robust wireless communication, low-power embedded design, and
-                    seamless IoT data visualization.</br>
-                    <a href="https://egr314-2025-s-306.github.io/EGR314-Team306/" target="_blank">Project Website</a>
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/Innovation_Showcase_Candid.jpeg"
-                         srcset="images/portfolio/Innovation_Showcase_Candid.jpeg 1000w, images/portfolio/Innovation_Showcase_Candid.jpeg 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="IS_Candid">
-                </figure>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Gesture-Based Robotic Arm and Gantry System</h5>
-                <small data-aos="fade-up">Spring 2025 | Devils Invent - Los Alamos National Laboratory</small>
-                <p data-aos="fade-up">
-                    Our team built a gesture-controlled robotic arm and gantry system to enable
-                    remote material handling within gloveboxes. We used <span class="highlight-conference"> MediaPipe Gemini </span> to
-                    develop a robust hand gesture recognition algorithm, allowing the robotic
-                    arm to accurately interpret and respond to specific hand movements with
-                    <span class="highlight-conference">over 92% recognition accuracy</span> and a response time under 300ms. I was responsible
-                    for integrating the gesture recognition pipeline with the robotic arm’s control
-                    logic, enabling precise, real-time manipulation across the gantry system’s full
-                    range. The solution significantly improves operator safety, reduces contamination
-                    risk, and enhances workflow efficiency in hazardous lab environments.
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/P_Devils_invent.gif" 
-                         alt="Gesture recognition animation"
-                         style="max-width: 100%; height: auto;" />
-                </figure>
-
-            </div>
-
-            <!-- Project 4 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Automated Bicycle indicator Lighting System</h5>
-                <small data-aos="fade-up">Fall 2024 | EGR 304</small>
-                <p data-aos="fade-up">
-                    The Embedded Bicycle Lighting System is an innovative project designed to enhance cyclist safety and
-                    visibility. This system integrates smart sensors and actuators to <span class="highlight-conference">automate lighting based on real-time
-                    bicycle dynamics</span>. It features a gyroscope to detect turns, activating a servo-mounted LED that rotates to
-                    signal directional changes. The system also includes a stepper motor-controlled light for additional
-                    visibility during maneuvers. Developed using <span class="highlight-conference">custom PCBs and the PSoC microcontroller</span>, the design
-                    emphasizes low power consumption, modularity, and reliability, showcasing expertise in embedded systems
-                    and hardware integration.</br>
-                    <a href="https://drive.google.com/file/d/1fOTs6w3MJPwlaTmr1b5L5Rp5iKRYK8zX/view?usp=sharing" target="_blank">Project Report</a>
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/KD_PCB.jpg"
-                         srcset="images/portfolio/KD_PCB.jpg 1000w, images/portfolio/KD_PCB.jpg 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="KD 304 PCB">
-                </figure>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Autonomous Rover</h5>
-                <small data-aos="fade-up">Fall 2023 | Sun Devil Robotics Club @ASU</small>
-                <p data-aos="fade-up">
-                    As the Mechanical Arm Sub-Team Co-Lead for the <span class="highlight-conference">University Rovers Challenge</span> with the Sun Devil Robotics Club,
-                    I contributed to designing and building a versatile robotic arm for a Mars rover. Our team focused on
-                    creating a lightweight yet robust arm capable of precise manipulation and complex tasks in challenging
-                    environments. Leveraging advanced kinematics and materials engineering, we integrated <span class="highlight-conference">multiple degrees of
-                    freedom, end-effectors, and efficient actuation systems</span>. This role involved coordinating with interdisciplinary
-                    teams, ensuring seamless integration with the rover's systems, and optimizing the arm's performance for field
-                    applications, showcasing leadership and technical expertise in robotics.
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/KD_Rover.JPG"
-                         srcset="images/portfolio/KD_Rover.JPG 1000w, images/portfolio/KD_Rover.JPG 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="SDRC Rover">
-                </figure>
-            </div>
-
-            <!-- Project 6 -->
-            <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">Devils Prosthetics</h5>
-                <small data-aos="fade-up">August 2023 – May 2024</small>
-                <p data-aos="fade-up">
-                    As the Electrical Design Lead for Devils Prosthetics, I led the development
-                    of a low-cost, <span class="highlight-conference">3D-printed myoelectric prosthetic arm</span> aimed at increasing
-                    accessibility to advanced prosthetic solutions. The system uses surface EMG
-                    sensors to detect muscle signals from the residual limb, which are then
-                    processed to control servo-driven finger movements for natural hand functionality.
-                    I designed and implemented the complete electrical architecture, including <span class="highlight-conference">signal
-                    amplification, filtering circuits, and motor control logic</span>, ensuring reliable
-                    performance and user responsiveness. Our prototype achieved over 85% accuracy in gesture
-                    recognition and was built <span class="highlight-conference">under a $3000 budget</span>, making it a scalable, affordable solution
-                    for upper-limb amputees.</br>
-                    <a href="https://sites.google.com/asu.edu/devil-prosthetics/home?authuser=0">Project Website</a>
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/portfolio/DP_KD.jpg"
-                         srcset="images/portfolio/DP_KD.jpg 1000w, images/portfolio/DP_KD.jpg 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="Devils Prosthetics Arm">
-                </figure>
-            </div>
-
-            <!-- Project 8 -->
-            <!-- <div class="column large-6 w-900-stack s-about__intro-text" data-aos="fade-up">
-                <h5 class="display-1">ChemE Car @ASU</h5>
-                <small data-aos="fade-up">Spring 2023</small>
-                <p data-aos="fade-up">
-                    The ChemE Car@ASU project, "Fueled Feline," involved designing a small car powered by Thermoelectric Generators (TEGs) with a 100°C temperature differential. As the Design Lead, I oversaw the creation of the physical car, reactor, SolidWorks model, and engineering design packet. Our efforts earned us second prize at the regional competition hosted by AIChE at UCSD. Currently, we are working on an exciting new project, developing a car powered by a hydrogen fuel cell, aiming to promote sustainable and clean energy solutions.<br>
-                    <a href="https://cheme-car-asu.github.io">Project Website</a>
-                </p>
-            </div>
-            <div class="column large-6 w-900-stack s-about__photo-block" data-aos="fade-up">
-                <figure>
-                    <img src="images/cheme_car.jpg"
-                         srcset="images/cheme_car.jpg 1000w, images/cheme_car.jpg 500w"
-                         sizes="(max-width: 1000px) 100vw, 1000px"
-                         alt="ChemE Car @ASU">
-                </figure>
-            </div> -->
-
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/id_system.JPG" title="irrigation Drop System" data-size="1019x656">
-                            <img src="images/portfolio/id_system.JPG" 
-                                 srcset="images/portfolio/id_system.JPG1x, images/portfolio/id_system.JPG@2x.jpg2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat"></div>
-                        <h4 class="folio-item__title">irrigation Drop System</h4>
-                        <summary>
-                            As a part of my final project for EGR 102 (Found of Engineering 
-                            Design Project), I created an Irrigation system for farms. The system 
-                            can adjust the water level pressure according to the height of land by detecting through Ultrasonic
-                            distance sensor. The system promotes water conservation by avoiding overwatering and can be seamlessly
-                            integrated into existing irrigation setups, making it a versatile and sustainable solution for enhancing irrigation processes.
-                        </summary>
-                    </div>
-                    <a href="https://docs.google.com/drawings/d/1C6LXhDWcbg98W0no2xPJBf4F-24kE-UI2Ryodz4gHH0/edit?usp=sharing" title="Project Link" class="folio-item__project-link">Project Link</a>
-                    <div class="folio-item__caption">
-                        <p>
-                            As a part of my final project for EGR 102 (Found of Engineering 
-                            Design Project), I created an Irrigation system for farms. The system 
-                            can adjust the water level pressure according to the height of land by detecting through Ultrasonic
-                            distance sensor. The system promotes water conservation by avoiding overwatering and can be seamlessly
-                            integrated into existing irrigation setups, making it a versatile and sustainable solution for enhancing irrigation processes.
-                        </p>
-                    </div>
-                </div>
-            </div> end column -->
-
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/KD_Rover.jpg" data-size="1050x700">
-                            <img src="images/portfolio/KD_Rover.jpg" 
-                                 srcset="images/portfolio/KD_Rover.jpg@2x.jpg 2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat">Autonomous Rover</div>
-                        <h4 class="folio-item__title">Autonomous Rover</h4>
-                        <summary>
-                            As the Mechanical Arm Sub-Team Co-Lead for the University Rovers Challenge with the Sun Devil Robotics Club,
-                            I contributed to designing and building a versatile robotic arm for a Mars rover. Our team focused on
-                            creating a lightweight yet robust arm capable of precise manipulation and complex tasks in challenging
-                            environments. Leveraging advanced kinematics and materials engineering, we integrated multiple degrees of
-                            freedom, end-effectors, and efficient actuation systems. This role involved coordinating with interdisciplinary
-                            teams, ensuring seamless integration with the rover's systems, and optimizing the arm's performance for field
-                            applications, showcasing leadership and technical expertise in robotics.
-                        </summary>
-                    </div>
-                    <a href="https://github.com/sundevilrobotics" title="Project Link" class="folio-item__project-link">Project Link</a>
-                    <div class="folio-item__caption">
-                        <p>
-                            As the Mechanical Arm Sub-Team Co-Lead for the University Rovers Challenge with the Sun Devil Robotics Club,
-                            I contributed to designing and building a versatile robotic arm for a Mars rover. Our team focused on
-                            creating a lightweight yet robust arm capable of precise manipulation and complex tasks in challenging
-                            environments. Leveraging advanced kinematics and materials engineering, we integrated multiple degrees of
-                            freedom, end-effectors, and efficient actuation systems. This role involved coordinating with interdisciplinary
-                            teams, ensuring seamless integration with the rover's systems, and optimizing the arm's performance for field
-                            applications, showcasing leadership and technical expertise in robotics.
-                        </p>
-                    </div>
-                </div>
-            </div> end column -->
-            
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/KD_PCB.jpg" Title="Embedded Bicycle Lighting System" data-size="1050x700">
-                            <img src="images/portfolio/KD_PCB.jpg" 
-                                 srcset="images/portfolio/KD_PCB.jpg 1x, images/portfolio/sparkyville_model.jpg 2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat"></div>
-                        <h4 class="folio-item__title">Embedded Bicycle Lighting System</h4>
-                        <summary>
-                            The Embedded Bicycle Lighting System is an innovative project designed to enhance cyclist safety and
-                            visibility. This system integrates smart sensors and actuators to automate lighting based on real-time
-                            bicycle dynamics. It features a gyroscope to detect turns, activating a servo-mounted LED that rotates to
-                            signal directional changes. The system also includes a stepper motor-controlled light for additional
-                            visibility during maneuvers. Developed using custom PCBs and the PSoC microcontroller, the design
-                            emphasizes low power consumption, modularity, and reliability, showcasing expertise in embedded systems
-                            and hardware integration.
-                        </summary>
-                    </div>
-                    <a href="https://drive.google.com/file/d/16dWdNnO1XqnLkh58ov_NOoTrtacS0bQn/view?usp=sharing" title="Project Link" class="folio-item__project-link">Project Link</a>
-                    <div class="folio-item__caption">
-                        <p>
-                            The Embedded Bicycle Lighting System is an innovative project designed to enhance cyclist safety and
-                            visibility. This system integrates smart sensors and actuators to automate lighting based on real-time
-                            bicycle dynamics. It features a gyroscope to detect turns, activating a servo-mounted LED that rotates to
-                            signal directional changes. The system also includes a stepper motor-controlled light for additional
-                            visibility during maneuvers. Developed using custom PCBs and the PSoC microcontroller, the design
-                            emphasizes low power consumption, modularity, and reliability, showcasing expertise in embedded systems
-                            and hardware integration.
-                        </p>
-                    </div>
-                </div>
-            </div> end column -->
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/chem_car.jpg" title="Chem E Car" data-size="1050x700">
-                            <img src="images/portfolio/chem_car.jpg" 
-                                 srcset="images/portfolio/chem_car.jpg 1x, images/portfolio/chem_car@2x.jpg 2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat"></div>
-                        <h4 class="folio-item__title">Chem E Car</h4>
-                        <summary>
-                            As a member of the Structural Team, I played a key role in the design and construction
-                            of a Chem E Car, focusing on ensuring compliance with stringent safety standards and
-                            meeting project requirements. Collaborating with fellow students from diverse engineering
-                            backgrounds, including chemical, mechanical, electrical, and robotics engineering majors,
-                            we successfully developed a remarkable vehicle. I had the honor of representing our team
-                            and showcasing our car by presenting a poster at the esteemed National Chem E Car competition
-                            held at UCSD in 2023. This experience not only enhanced my technical skills but also provided
-                            invaluable lessons in effective teamwork, project management, and the importance of innovation
-                            in engineering.
-                        </summary>
-                    </div>
-                    <a href="https://cheme-car-asu.github.io/" title="Project Link" class="folio-item__project-link">Project Link</a>
-                    <div class="folio-item__caption">
-                        <p>
-                            As a member of the Structural Team, I played a key role in the design and construction
-                            of a Chem E Car, focusing on ensuring compliance with stringent safety standards and
-                            meeting project requirements. Collaborating with fellow students from diverse engineering
-                            backgrounds, including chemical, mechanical, electrical, and robotics engineering majors,
-                            we successfully developed a remarkable vehicle. I had the honor of representing our team
-                            and showcasing our car by presenting a poster at the esteemed National Chem E Car competition
-                            held at UCSD in 2023. This experience not only enhanced my technical skills but also provided
-                            invaluable lessons in effective teamwork, project management, and the importance of innovation
-                            in engineering.
-                        </p>
-                    </div>
-                </div>
-            </div> end column -->
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/Moneywell.jpg" title="PRISM" data-size="1050x700">
-                            <img src="images/portfolio/Moneywell.jpg" 
-                                 srcset="images/portfolio/Moneywell.jpg 1x, images/portfolio/Moneywell@2x.jpg 2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat"></div>
-                        <h4 class="folio-item__title">PRISM</h4>
-                        <summary>
-                            PRISM by Team Moneywell is a cutting-edge multi-robot system designed during Devils Invent to
-                            revolutionize asset and inventory management in aerospace manufacturing. It features real-time tracking
-                            with ArUco markers, blockchain-secured records, and centralized inspections. With predictive maintenance,
-                            automated work orders, and a unified database, PRISM enhances efficiency, reduces costs, and optimizes
-                            factory operations.
-                        </summary>
-                    </div>
-                    <a href="https://docs.google.com/presentation/d/1MH-UhoJa6Vwfprh2UvzXtBAeb3WUek_1/edit?usp=sharing&ouid=108000912523850248335&rtpof=true&sd=true" title="Project Link" class="folio-item__project-link">
-                        Project Link
-                    </a>
-                    <div class="folio-item__caption">
-                        <p>
-                            PRISM by Team Moneywell is a cutting-edge multi-robot system designed during Devils Invent to
-                            revolutionize asset and inventory management in aerospace manufacturing. It features real-time tracking
-                            with ArUco markers, blockchain-secured records, and centralized inspections. With predictive maintenance,
-                            automated work orders, and a unified database, PRISM enhances efficiency, reduces costs, and optimizes
-                            factory operations.
-
-                        </p>
-                    </div>
-                </div>
-            </div> end column -->
-            <!-- <div class="column" data-aos="fade-up">
-                <div class="folio-item">
-                    <div class="folio-item__thumb">
-                        <a class="folio-item__thumb-link" href="images/portfolio/gallery/g-lamp.jpg" title="The Lamp" data-size="1050x700">
-                            <img src="images/portfolio/lamp.jpg" 
-                                 srcset="images/portfolio/lamp.jpg 1x, images/portfolio/lamp@2x.jpg 2x" alt="">
-                        </a>
-                    </div>
-                    <div class="folio-item__info">
-                        <div class="folio-item__cat">Frontend Design</div>
-                        <h4 class="folio-item__title">The Lamp</h4>
-                    </div>
-                    <a href="https://www.behance.net/" title="Project Link" class="folio-item__project-link">Project Link</a>
-                    <div class="folio-item__caption">
-                        <p>Vero molestiae sed aut natus excepturi. Et tempora numquam. Temporibus iusto quo.Unde dolorem corrupti neque nisi.</p>
-                    </div>
-                </div>
-            </div> end column -->
-
-        </div> <!-- folio-list -->
-
-    <!-- SolidWorks Folio Start -->
-    <div class="row s-portfolio__top">
-        <div class="row">
-            <!-- Reserved space or heading if needed -->
-        </div>
-    </div> <!-- end s-portfolio__top -->
-
-    <div class="row h-add-half-bottom">
-        <h1>Here are some of my SolidWorks Projects</h1>
-
-        <!-- Top Left GIF -->
-        <div class="column large-6 tab-12">
-            <figure>
-                <img src="images/portfolio/Spring.gif" alt="SolidWorks Project 1" style="width: 100%; height: auto;" />
-                <figcaption style="text-align: center; padding-top: 0.5rem;">Spring Tightening Mechanism</figcaption>
-            </figure>
-        </div>
-
-        <!-- Top Right GIF -->
-        <div class="column large-6 tab-12">
-            <figure>
-                <img src="images/portfolio/Bezel.gif" alt="SolidWorks Project 2" style="width: 100%; height: auto;" />
-                <figcaption style="text-align: center; padding-top: 0.5rem;">Bluetooth Bezel</figcaption>
-            </figure>
-        </div>
-
-        <!-- Bottom Left GIF -->
-        <div class="column large-6 tab-12">
-            <figure>
-                <img src="images/portfolio/Car.gif" alt="SolidWorks Project 3" style="width: 100%; height: auto;" />
-                <figcaption style="text-align: center; padding-top: 0.5rem;">F1 Car Aerodynamics</figcaption>
-            </figure>
-        </div>
-
-        <!-- Bottom Right GIF -->
-        <div class="column large-6 tab-12">
-            <figure>
-                <img src="images/portfolio/Stress.gif" alt="SolidWorks Project 4" style="width: 100%; height: auto;" />
-                <figcaption style="text-align: center; padding-top: 0.5rem;">Thermal Stress</figcaption>
-            </figure>
-        </div>
-
-    </div> <!-- end row -->
-    </section> <!-- end s-portfolio -->
-
-
-
-    <!-- GCSP
-    ================================================== -->
-    <section id="GCSP" class="s-services">
-
-        <div class="row">
-            <div class="column large-12">
-                <div class="section-title" data-num="04" data-aos="fade-up">
-                    <h3 class="h6">GCSP</h3>
-                </div>
-            </div>
-            <div class="column large-6 w-900-stack">
-                <h1 class="display-1" data-aos="fade-up">
-                    GRAND CHALLENGES SCHOLARS PROGRAM                  
-                </h1>
-            </div>
-            <div class="column large-6 w-900-stack">
-                <p class="lead" data-aos="fade-up">
-                    As an ASU GCSP student, I actively pursue a self-curated educational
-                    journey focused on interdisciplinary collaboration, multicultural understanding,
-                    service-learning, research, and entrepreneurship. By engaging in diverse experiences
-                    and applying my knowledge and skills, I aim to make a positive impact on local and
-                    global communities while addressing the grand challenges of our society. Guiding and
-                    inspiring fellow students in the program as a Student Leader, I contribute to fostering
-                    a supportive and collaborative community of scholars. With a dedication to fulfilling the
-                    competencies of the GCSP, I strive to create sustainable solutions and drive meaningful change in the world.
-                 <br><a href="https://kdashora.github.io/Kushagra_GCSP/" title="Check out my GCSP" >Check out my GCSP portfolio</a>
-                   
-                </p>
-            </div>
-        </div>
-
-        <div class="row block-large-1-2 block-tab-full s-services__services item-list">
-            <div class="column item item-service" data-aos="fade-up">
-                <span class="service-icon service-icon--product-design"></span>
-                <h3 class="item-title">Interdisciplinary Experience</h3>
-                <p>
-                    As an integral part of my interdisciplinary journey, I had the opportunity to enroll in
-                    FSE 150 during the Fall 2022 semester. This course served as a profound introduction to the
-                    National Academy of Engineering's Grand Challenges Scholars Program (GCSP). Under the
-                    guidance of Dr. Deana Delp, the class proved to be an enlightening and enjoyable experience,
-                    providing valuable insights into the interconnectedness and significance of the program's
-                    diverse themes. The curriculum adeptly combined guest lectures, Lab tours, discussions,
-                    and engaging activities, allowing for a comprehensive understanding of the subject matter.
-                    It was through these enriching activities and expert lectures that I was able to discern my
-                    chosen theme within the program.
-                </p>
-            </div>
-            <div class="column item item-service" data-aos="fade-up">
-                <span class="service-icon service-icon--frontend"></span>
-                <h3 class="item-title">Multicultural Experience</h3>
-                <p>
-                Work in progress.
-                </p>
-            </div>
-            <div class="column item item-service" data-aos="fade-up">
-                <span class="service-icon service-icon--research"></span>
-                <h3 class="item-title">Service Learning Experience</h3>
-                <p>
-                    To fulfill the Service Learning Competency for the Grand Challenges Scholars Program (GCSP), I actively
-                    contributed to two impactful initiatives. As a Fulton Ambassador, I promoted STEM education by engaging with
-                    prospective students and fostering community outreach, inspiring the next generation of engineers. Additionally,
-                    through the EPICS Program, I collaborated with the Devil's Prosthetics Team to develop affordable,
-                    3D-printed myoelectric prosthetics. This project aimed to enhance accessibility for individuals with limb
-                    differences, merging technical innovation with a strong commitment to social impact. These experiences reflect my
-                    dedication to leveraging engineering for community service and positive societal change.
-                </p>
-            </div>
-            <div class="column item item-service" data-aos="fade-up">
-                <span class="service-icon service-icon--illustration"></span>
-                <h3 class="item-title">Research/Creative Project Experience</h3>
-                <p>
-                    Work in progress.
-                </p>
-            </div>
-            <div class="column item item-service" data-aos="fade-up">
-                <span class="service-icon service-icon--ecommerce"></span>
-                <h3 class="item-title">Entrepreneurship Experience</h3>
-                <p>
-                    To fulfill the Entrepreneurship Competency for the Grand Challenges Scholars Program (GCSP), I successfully
-                    completed FSE 301: Entrepreneurship and Value Creation. This course provided hands-on experience in developing
-                    innovative solutions to real-world problems, with a focus on design thinking, market research, and business
-                    modeling. Through collaborative projects and case studies, I explored strategies for creating sustainable value
-                    and transforming ideas into viable ventures. The experience honed my skills in problem-solving, strategic planning,
-                    and team collaboration, equipping me to address grand challenges with an entrepreneurial mindset.
-                </p>
-            </div>
-        </div>
-
-    </section> <!-- end s-services -->
-
-
-    <!-- contact
-    ================================================== -->
-    <section class="s-contact">
-
-        <div class="row narrower s-contact__top h-text-center">
-            <div class="column">
-                <h3 class="h6">Get In Touch</h3>
-                <h1 class="display-1">
-                Let's Collaborate and change the world
-                </h1>
-            </div>
-        </div> <!-- s-footer__top -->
-
-    <!-- footer
-    ================================================== -->
-    <footer class="s-footer">
-        <div class="row row-y-top">
-
-            <div class="column large-8 medium-12">
-                <div class="row">
-                    <div class="column large-7 tab-12 s-footer__block">
-                        <h4 class="h6">Where to Find me</h4>
-        
-                        <p>
-                            <a href="mailto:kdashora@asu.edu">kdashora@asu.edu</a><br>
-                            <a href="mailto:kushagra.dashora1112@gmail.com">kushagra.dashora1112@gmail.com</a><br>
-                            <a href="tel:+1 602-632-1229">+1 602-632-1229</a><br>
-                        </p>
-                    </div>
-        
-                    <div class="column large-5 tab-12 s-footer__block">
-                        <h4 class="h6">Follow me</h4 class="h6">
-        
-                        <ul class="s-footer__list">
-                            <li><a href="https://www.linkedin.com/in/kushagra-dashora/">LinkedIn</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="column large-3 medium-1 s-footer__block--end">
-                <a href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank" class="btn h-full-width">My Resume</a>
-
-                <div class="ss-copyright">
-                    <span>Template by</span><br> 
-                    <span><a href="https://www.styleshout.com/">StyleShout</a></span>
-                </div>
-            </div>
-
-            <div class="ss-go-top">
-                <a class="smoothscroll" title="Back to Top" href="#top">
-                    top
-                </a>
-            </div> <!-- end ss-go-top -->
-
-        </div>
-    </footer>
-    
-
-    <!-- photoswipe background
-    ================================================== -->
-    <div aria-hidden="true" class="pswp" role="dialog" tabindex="-1">
-
-        <div class="pswp__bg"></div>
-        <div class="pswp__scroll-wrap">
-
-            <div class="pswp__container">
-                <div class="pswp__item"></div>
-                <div class="pswp__item"></div>
-                <div class="pswp__item"></div>
-            </div>
-
-            <div class="pswp__ui pswp__ui--hidden">
-                <div class="pswp__top-bar">
-                    <div class="pswp__counter"></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button> <button class="pswp__button pswp__button--share" title=
-                    "Share"></button> <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button> <button class="pswp__button pswp__button--zoom" title=
-                    "Zoom in/out"></button>
-                    <div class="pswp__preloader">
-                        <div class="pswp__preloader__icn">
-                            <div class="pswp__preloader__cut">
-                                <div class="pswp__preloader__donut"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-                    <div class="pswp__share-tooltip"></div>
-                </div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button> <button class="pswp__button pswp__button--arrow--right" title=
-                "Next (arrow right)"></button>
-                <div class="pswp__caption">
-                    <div class="pswp__caption__center"></div>
-                </div>
-            </div>
-
-        </div>
-
-    </div> <!-- end photoSwipe background -->
-
-
-    <!-- Java Script
-    ================================================== -->
-    <script src="js/jquery-3.2.1.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
-
+  <script src="assets/site.js" defer></script>
 </body>
-
 </html>
