@@ -457,6 +457,31 @@
   modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
   modal.addEventListener("close", () => { mMedia.innerHTML = ""; });
 
+  /* ---------- 3D card tilt (mouse only) ---------- */
+  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".proj-open").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.classList.add("tilting");
+        card.style.transform = `perspective(1000px) rotateX(${(0.5 - py) * 7}deg) rotateY(${(px - 0.5) * 9}deg) translateZ(6px)`;
+        card.style.setProperty("--gx", px * 100 + "%"); card.style.setProperty("--gy", py * 100 + "%");
+      });
+      card.addEventListener("pointerleave", () => { card.classList.remove("tilting"); card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- 3D board: load three.js only when the section is near ---------- */
+  const stack = $("#stack");
+  if (stack) {
+    const io3d = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io3d.disconnect();
+      import("./board3d.min.js").catch(() => stack.classList.add("no3d"));
+    }, { rootMargin: "900px 0px" });
+    io3d.observe(stack);
+  }
+
   /* ---------- Copy email ---------- */
   const copyBtn = $("#copy-email"), copyStatus = $(".copy-status");
   copyBtn.addEventListener("click", async () => {
