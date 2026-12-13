@@ -31,7 +31,7 @@
     <nav id="nav-links" class="nav-links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#boards">Boards</a>
+      <a href="#boards">3D</a>
       <a href="#projects">Projects</a>
       <a href="#recognition">Recognition</a>
       <a href="#contact">Contact</a>
@@ -89,9 +89,9 @@
             <div class="tl-body">
               <h3>Robotics Hardware Intern</h3>
               <p class="tl-org">Opalin, Redwood City</p>
-              <p>Electrical work, systems integration and PCB design for robotic systems. Each board starts from a specific need or problem in the company, and I take it from requirements through schematic and layout.</p>
+              <p>Electrical work, systems integration and PCB design for robotic systems, including the power distribution board for a two-arm robotic cell. Each board starts from a specific need or problem in the company, and I take it from requirements through schematic and layout.</p>
               <p class="nda-note"><span class="nda">NDA</span>Board designs and project details are confidential, so they aren't shown here.</p>
-              <ul class="tags"><li>PCB design</li><li>Systems integration</li><li>Robot electronics</li></ul>
+              <ul class="tags"><li>PCB design</li><li>Power distribution</li><li>Systems integration</li><li>Robot cells</li></ul>
             </div>
           </li>
           <li class="tl-item">
@@ -148,14 +148,16 @@
     <section class="section boards" id="boards" aria-labelledby="boards-title">
       <div class="wrap">
         <div class="boards-head">
-          <h2 id="boards-title" class="h2">Boards in the wild</h2>
-          <p class="lead">Three boards I've designed, in 3D. Watch each one do its job where it lives, then pull it apart layer by layer.</p>
+          <h2 id="boards-title" class="h2">Robots and boards, in 3D</h2>
+          <p class="lead">Five projects you can play with. Run the robot cells, test the grasp planner, ride the bike, then pull the boards apart layer by layer.</p>
         </div>
 
-        <div class="boards-tabs" role="tablist" aria-label="Choose a board">
-          <button role="tab" id="tab-bike" aria-selected="true" aria-controls="panel-bike" data-p="bike">Bicycle indicator lights</button>
-          <button role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-p="weather" tabindex="-1">Weather station</button>
-          <button role="tab" id="tab-opalin" aria-selected="false" aria-controls="panel-opalin" data-p="opalin" tabindex="-1">Opalin <span class="nda">NDA</span></button>
+        <div class="boards-tabs" role="tablist" aria-label="Choose a project">
+          <button role="tab" id="tab-opalin" aria-selected="true" aria-controls="panel-opalin" data-p="opalin" data-layers="1">Two-arm cell <span class="nda">NDA</span></button>
+          <button role="tab" id="tab-wisk" aria-selected="false" aria-controls="panel-wisk" data-p="wisk" tabindex="-1">Battery sorting cell</button>
+          <button role="tab" id="tab-vgn" aria-selected="false" aria-controls="panel-vgn" data-p="vgn" tabindex="-1">Adaptive grasping</button>
+          <button role="tab" id="tab-bike" aria-selected="false" aria-controls="panel-bike" data-p="bike" data-layers="1" tabindex="-1">Bike indicator lights</button>
+          <button role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-p="weather" data-layers="1" tabindex="-1">Weather station</button>
         </div>
 
         <div class="boards-stage">
@@ -171,13 +173,13 @@
           </div>
 
           <div class="boards-panels">
-            <div class="panel" id="panel-bike" role="tabpanel" aria-labelledby="tab-bike" data-p="bike">
+            <div class="panel" id="panel-bike" role="tabpanel" aria-labelledby="tab-bike" data-p="bike" hidden>
               <p class="proj-ctx">EGR 304, Fall 2024</p>
               <h3>Automated bicycle indicator lights</h3>
               <p class="use-only">A gyroscope senses the turn. The PSoC swings a servo-mounted LED toward it, and a stepper-driven headlight follows. Try it.</p>
               <div class="controls use-only" role="group" aria-label="Ride the bike">
                 <button type="button" class="ctl" data-act="left">Turn left</button>
-                <button type="button" class="ctl" data-act="straight" aria-pressed="true">Ride straight</button>
+                <button type="button" class="ctl" data-act="straight">Ride straight</button>
                 <button type="button" class="ctl" data-act="right">Turn right</button>
               </div>
               <ol class="layer-list layers-only">
@@ -208,11 +210,12 @@
               </ol>
             </div>
 
-            <div class="panel" id="panel-opalin" role="tabpanel" aria-labelledby="tab-opalin" data-p="opalin" hidden>
+            <div class="panel" id="panel-opalin" role="tabpanel" aria-labelledby="tab-opalin" data-p="opalin">
               <p class="proj-ctx">Opalin, Nov 2026 – now</p>
-              <h3>Robot electronics at Opalin</h3>
-              <p class="use-only">I design boards for Opalin's robotic systems. The work is under NDA, so this board stays classified.</p>
+              <h3>Power for a two-arm robot cell</h3>
+              <p class="use-only">At Opalin I designed the board that distributes power across a two-arm robotic cell. The design is under NDA, so the board stays redacted, but you can watch it feed both arms. The glow on each cable follows how hard that arm is working.</p>
               <div class="controls use-only">
+                <button type="button" class="ctl" data-act="estop" aria-pressed="false">Hit the E-stop</button>
                 <button type="button" class="ctl" data-act="peek">Try to peek</button>
               </div>
               <p class="scramble use-only" id="scramble" aria-live="polite"></p>
@@ -226,10 +229,34 @@
               </ol>
             </div>
 
+            <div class="panel" id="panel-wisk" role="tabpanel" aria-labelledby="tab-wisk" data-p="wisk" hidden>
+              <p class="proj-ctx">Wisk Aero capstone, 2026</p>
+              <h3>Automated battery sorting cell</h3>
+              <p>A FANUC SR-6iA SCARA picks battery cells off the infeed and sorts them into bins. A Siemens S7-1215 PLC runs the cell over PROFINET, Ignition SCADA shows its state, and safeguarding stops the robot when someone reaches in.</p>
+              <div class="controls">
+                <button type="button" class="ctl" data-act="curtain">Reach into the cell</button>
+                <button type="button" class="ctl" data-act="reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="panel" id="panel-vgn" role="tabpanel" aria-labelledby="tab-vgn" data-p="vgn" hidden>
+              <p class="proj-ctx">Perception in Robotics, Spring 2026</p>
+              <h3>Adaptive grasp threshold</h3>
+              <p>A grasp network scores candidate grasps on a cluttered pile. Instead of one fixed confidence cutoff, my MLP picks the threshold for each scene. Compare it with a fixed value.</p>
+              <div class="controls">
+                <button type="button" class="ctl" data-act="adaptive" aria-pressed="true">Adaptive threshold</button>
+                <label class="ctl-range">Fixed <input type="range" min="50" max="95" value="80" data-act="thr" aria-label="Fixed threshold"></label>
+              </div>
+              <div class="controls">
+                <button type="button" class="ctl" data-act="grasp">Grasp</button>
+                <button type="button" class="ctl" data-act="newscene">New pile</button>
+              </div>
+            </div>
+
             <label class="explode layers-only">Pull apart <input type="range" min="0" max="100" value="100" id="explode"></label>
           </div>
         </div>
-        <p class="boards-note">Simplified models for illustration. They show how each board fits into its system, not the exact layouts.</p>
+        <p class="boards-note">Simplified models for illustration, with simulated numbers. They show how each system works, not exact designs, layouts or results.</p>
       </div>
     </section>
 

@@ -484,14 +484,19 @@
   /* ---------- Boards in 3D: UI state (the 3D module listens for these events) ---------- */
   const boards = $("#boards");
   if (boards) {
-    const state = { p: "bike", v: "use" };
-    boards.dataset.view = state.v;
+    const state = { p: "opalin", v: "use" };
+    boards.dataset.view = state.v; boards.dataset.layers = "1";
     const emit = (name, detail) => boards.dispatchEvent(new CustomEvent(name, { detail }));
     const tabs = $$('[role="tab"]', boards);
+    const views = $$(".view-toggle button", boards);
     const selectTab = (t, focus) => {
       tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
       $$(".panel", boards).forEach(p => { p.hidden = p.dataset.p !== t.dataset.p; });
       state.p = t.dataset.p; if (focus) t.focus();
+      const hasLayers = t.dataset.layers === "1";
+      boards.dataset.layers = hasLayers ? "1" : "0";
+      if (!hasLayers && state.v === "layers") { state.v = "use"; boards.dataset.view = "use"; views.forEach(x => x.setAttribute("aria-pressed", x.dataset.v === "use")); }
+      state.pending = undefined;
       resetLayers(); emit("boards:change", { ...state });
     };
     tabs.forEach((t, i) => {
@@ -501,7 +506,6 @@
         if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
-    const views = $$(".view-toggle button", boards);
     views.forEach(b => b.addEventListener("click", () => {
       views.forEach(x => x.setAttribute("aria-pressed", x === b));
       state.v = b.dataset.v; boards.dataset.view = state.v;
@@ -520,9 +524,21 @@
       const act = b.dataset.act;
       if (["left", "straight", "right"].includes(act)) $$('.ctl[data-act="left"], .ctl[data-act="straight"], .ctl[data-act="right"]', boards).forEach(x => x.setAttribute("aria-pressed", x === b));
       if (act === "peek") scramble();
+      if (act === "estop") {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", on); b.textContent = on ? "Release the E-stop" : "Hit the E-stop";
+        emit("boards:act", { act, value: on }); return;
+      }
+      if (act === "adaptive") {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", on); emit("boards:act", { act, value: on }); return;
+      }
       state.pending = act; state.pendingValue = undefined;
       emit("boards:act", { act });
     }));
+    const thr = $('input[data-act="thr"]', boards), adBtn = $('.ctl[data-act="adaptive"]', boards);
+    thr.addEventListener("input", () => { adBtn.setAttribute("aria-pressed", "false"); emit("boards:act", { act: "thr", value: thr.value / 100 }); });
+    boards.addEventListener("boards:thr", e => { thr.value = Math.round(e.detail.v * 100); });
     $('input[data-act="wind"]', boards).addEventListener("input", e => emit("boards:act", { act: "wind", value: e.target.value / 100 }));
     // External sync: the 3D demo cycles the bike buttons while idle
     boards.addEventListener("boards:sync", e => $$('.ctl[data-act="left"], .ctl[data-act="straight"], .ctl[data-act="right"]', boards).forEach(x => x.setAttribute("aria-pressed", x.dataset.act === e.detail.act)));
