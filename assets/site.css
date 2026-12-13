@@ -79,7 +79,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .nav.scrolled { background: rgba(6, 26, 19, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); padding-block: 0.7rem; }
 .nav-mark { display: flex; align-items: center; gap: 0.7rem; color: var(--silk); text-decoration: none; font: 600 1rem/1 var(--display); letter-spacing: -0.01em; }
-.nav-mark svg { width: 30px; height: 30px; color: var(--copper); }
+.nav-mark svg { width: 34px; height: 34px; color: var(--copper); }
 .nav-links { display: flex; align-items: center; gap: 1.75rem; }
 .nav-links a:not(.btn) { color: var(--silk-dim); text-decoration: none; font-size: 0.9375rem; font-weight: 500; transition: color 0.2s; }
 .nav-links a:not(.btn):hover, .nav-links a.active { color: var(--silk); }
@@ -158,8 +158,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Scroll progress drawn as a trace under the nav */
 .scroll-trace { position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--sp, 0) * 100%); background: linear-gradient(90deg, rgba(226, 180, 106, 0.15), var(--copper)); pointer-events: none; }
 .scroll-trace::after { content: ""; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: #ffe6b0; box-shadow: 0 0 10px 2px rgba(245, 208, 143, 0.8); opacity: var(--sh, 0); }
-.nav-mark svg circle { transition: fill 0.3s, filter 0.3s; }
-.nav-mark:hover svg circle { fill: var(--copper); filter: drop-shadow(0 0 4px var(--copper)); }
+.nav-mark svg .via { transition: fill 0.3s, filter 0.3s; }
+.nav-mark:hover svg .via { fill: var(--copper); filter: drop-shadow(0 0 4px var(--copper)); }
 
 /* Timeline via flashes once when the trace reaches it */
 @media (prefers-reduced-motion: no-preference) {
