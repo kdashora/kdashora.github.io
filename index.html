@@ -6,7 +6,7 @@
   <title>Kushagra Dashora — Robotics hardware engineer</title>
   <meta name="description" content="Kushagra Dashora is a robotics hardware engineer in the Bay Area working on PCB design, embedded systems and robot integration. ASU Robotics Engineering, Summa Cum Laude.">
   <meta name="author" content="Kushagra Dashora">
-  <meta name="theme-color" content="#0f3a2c">
+  <meta name="theme-color" content="#0a281e">
   <meta property="og:title" content="Kushagra Dashora — Robotics hardware engineer">
   <meta property="og:description" content="PCB design, embedded systems and robot integration. Projects, experience and contact.">
   <meta property="og:type" content="website">
@@ -24,12 +24,14 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7v18M8 16l8-8M11 13l6 12M18 8h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span>Kushagra Dashora</span>
     </a>
+    <span class="scroll-trace" aria-hidden="true"></span>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
       <span class="sr-only">Menu</span><i></i><i></i>
     </button>
     <nav id="nav-links" class="nav-links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#boards">Boards</a>
       <a href="#projects">Projects</a>
       <a href="#recognition">Recognition</a>
       <a href="#contact">Contact</a>
@@ -77,29 +79,6 @@
       </div>
     </section>
 
-    <!-- 3D STACKUP -->
-    <section class="stack" id="stack" aria-labelledby="stack-title">
-      <div class="stack-sticky">
-        <div class="wrap stack-grid">
-          <div class="stack-text">
-            <h2 id="stack-title" class="h2">Every board is a stack</h2>
-            <p class="lead">Scroll to take one apart. Six layers that all have to agree with each other, and getting them to agree is my day job.</p>
-            <ol class="stack-layers">
-              <li><strong>Components</strong><p>ICs, passives and connectors, placed and reflowed onto their pads.</p></li>
-              <li><strong>Silkscreen</strong><p>Reference designators and outlines, so you can find R12 during bring-up.</p></li>
-              <li><strong>Soldermask</strong><p>The green coat. It insulates the copper and keeps solder where it belongs.</p></li>
-              <li><strong>Top copper</strong><p>Signal traces and pads. Most routing decisions live here.</p></li>
-              <li><strong>FR4 core</strong><p>Woven glass and epoxy. It sets thickness, stiffness and impedance.</p></li>
-              <li><strong>Bottom copper</strong><p>Ground plane and return paths. Half of signal integrity happens down here.</p></li>
-            </ol>
-          </div>
-          <div class="stack-view">
-            <canvas id="stack3d" role="img" aria-label="3D model of a circuit board that separates into its layers as you scroll"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- EXPERIENCE -->
     <section class="section experience" id="experience" aria-labelledby="exp-title">
       <div class="wrap">
@@ -111,6 +90,7 @@
               <h3>Robotics Hardware Intern</h3>
               <p class="tl-org">Opalin, Redwood City</p>
               <p>Electrical work, systems integration and PCB design for robotic systems. Each board starts from a specific need or problem in the company, and I take it from requirements through schematic and layout.</p>
+              <p class="nda-note"><span class="nda">NDA</span>Board designs and project details are confidential, so they aren't shown here.</p>
               <ul class="tags"><li>PCB design</li><li>Systems integration</li><li>Robot electronics</li></ul>
             </div>
           </li>
@@ -161,6 +141,95 @@
             <img class="tl-img" src="assets/media/looplink.jpg" alt="LoopLink team standing at their club fair table" width="1200" height="900" loading="lazy">
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- BOARDS IN 3D -->
+    <section class="section boards" id="boards" aria-labelledby="boards-title">
+      <div class="wrap">
+        <div class="boards-head">
+          <h2 id="boards-title" class="h2">Boards in the wild</h2>
+          <p class="lead">Three boards I've designed, in 3D. Watch each one do its job where it lives, then pull it apart layer by layer.</p>
+        </div>
+
+        <div class="boards-tabs" role="tablist" aria-label="Choose a board">
+          <button role="tab" id="tab-bike" aria-selected="true" aria-controls="panel-bike" data-p="bike">Bicycle indicator lights</button>
+          <button role="tab" id="tab-weather" aria-selected="false" aria-controls="panel-weather" data-p="weather" tabindex="-1">Weather station</button>
+          <button role="tab" id="tab-opalin" aria-selected="false" aria-controls="panel-opalin" data-p="opalin" tabindex="-1">Opalin <span class="nda">NDA</span></button>
+        </div>
+
+        <div class="boards-stage">
+          <div class="boards-view">
+            <canvas id="boards3d" role="img" aria-label="Interactive 3D model of the selected board"></canvas>
+            <div class="view-toggle" role="group" aria-label="View">
+              <button type="button" data-v="use" aria-pressed="true">In use</button>
+              <button type="button" data-v="layers" aria-pressed="false">Layers</button>
+            </div>
+            <p class="hud" id="hud" aria-live="polite"></p>
+            <p class="drag-hint">Drag to rotate</p>
+            <div class="boards-loading" aria-hidden="true">Loading the 3D models…</div>
+          </div>
+
+          <div class="boards-panels">
+            <div class="panel" id="panel-bike" role="tabpanel" aria-labelledby="tab-bike" data-p="bike">
+              <p class="proj-ctx">EGR 304, Fall 2024</p>
+              <h3>Automated bicycle indicator lights</h3>
+              <p class="use-only">A gyroscope senses the turn. The PSoC swings a servo-mounted LED toward it, and a stepper-driven headlight follows. Try it.</p>
+              <div class="controls use-only" role="group" aria-label="Ride the bike">
+                <button type="button" class="ctl" data-act="left">Turn left</button>
+                <button type="button" class="ctl" data-act="straight" aria-pressed="true">Ride straight</button>
+                <button type="button" class="ctl" data-act="right">Turn right</button>
+              </div>
+              <ol class="layer-list layers-only">
+                <li data-l="0"><strong>Components</strong><span>PSoC microcontroller, gyroscope, and connectors out to the servo and stepper.</span></li>
+                <li data-l="1"><strong>Silkscreen</strong><span>A label on every part, so bring-up goes faster.</span></li>
+                <li data-l="2"><strong>Soldermask</strong><span>Protects the copper on a board that rides outdoors.</span></li>
+                <li data-l="3"><strong>Top copper</strong><span>Signal routing between the PSoC, the gyro and the motor connectors.</span></li>
+                <li data-l="4"><strong>FR4 core</strong><span>The rigid glass-epoxy base everything is built on.</span></li>
+                <li data-l="5"><strong>Bottom copper</strong><span>Ground plane and return paths.</span></li>
+              </ol>
+            </div>
+
+            <div class="panel" id="panel-weather" role="tabpanel" aria-labelledby="tab-weather" data-p="weather" hidden>
+              <p class="proj-ctx">EGR 314, Spring 2025</p>
+              <h3>Automated weather station</h3>
+              <p class="use-only">Sensors on the mast measure temperature, humidity and pressure. My ESP32-S3 board publishes each reading over MQTT to a live dashboard.</p>
+              <div class="controls use-only">
+                <button type="button" class="ctl" data-act="send">Send a reading</button>
+                <label class="ctl-range">Wind <input type="range" min="0" max="100" value="35" data-act="wind"></label>
+              </div>
+              <ol class="layer-list layers-only">
+                <li data-l="0"><strong>Components</strong><span>ESP32-S3-WROOM-1-N4 module, AP63203 3.3 V buck regulator, sensor connectors.</span></li>
+                <li data-l="1"><strong>Silkscreen</strong><span>Marked Kushagra_Subsystem, my part of the team's system.</span></li>
+                <li data-l="2"><strong>Soldermask</strong><span>Covers the copper, leaving pads open for soldering.</span></li>
+                <li data-l="3"><strong>Top copper</strong><span>3.3 V from the buck regulator to the ESP32, and sensor lines in.</span></li>
+                <li data-l="4"><strong>FR4 core</strong><span>The rigid glass-epoxy base everything is built on.</span></li>
+                <li data-l="5"><strong>Bottom copper</strong><span>Ground plane and return paths.</span></li>
+              </ol>
+            </div>
+
+            <div class="panel" id="panel-opalin" role="tabpanel" aria-labelledby="tab-opalin" data-p="opalin" hidden>
+              <p class="proj-ctx">Opalin, Nov 2026 – now</p>
+              <h3>Robot electronics at Opalin</h3>
+              <p class="use-only">I design boards for Opalin's robotic systems. The work is under NDA, so this board stays classified.</p>
+              <div class="controls use-only">
+                <button type="button" class="ctl" data-act="peek">Try to peek</button>
+              </div>
+              <p class="scramble use-only" id="scramble" aria-live="polite"></p>
+              <ol class="layer-list layers-only redacted">
+                <li data-l="0"><strong>Components</strong><span>Redacted</span></li>
+                <li data-l="1"><strong>Silkscreen</strong><span>Redacted</span></li>
+                <li data-l="2"><strong>Soldermask</strong><span>Redacted</span></li>
+                <li data-l="3"><strong>Top copper</strong><span>Redacted</span></li>
+                <li data-l="4"><strong>FR4 core</strong><span>Redacted</span></li>
+                <li data-l="5"><strong>Bottom copper</strong><span>Redacted</span></li>
+              </ol>
+            </div>
+
+            <label class="explode layers-only">Pull apart <input type="range" min="0" max="100" value="100" id="explode"></label>
+          </div>
+        </div>
+        <p class="boards-note">Simplified models for illustration. They show how each board fits into its system, not the exact layouts.</p>
       </div>
     </section>
 
@@ -368,19 +437,25 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title" class="contact-title">Building robots?<br>Let's talk.</h2>
-        <p class="lead">I'm looking for electrical, embedded and robotics hardware roles in California. The fastest way to reach me is email.</p>
-        <div class="contact-email">
-          <a href="mailto:kushagra.dashora1112@gmail.com" class="email-link">kushagra.dashora1112@gmail.com</a>
-          <button type="button" class="btn btn-ghost btn-small" id="copy-email" data-email="kushagra.dashora1112@gmail.com">Copy email</button>
-          <span class="copy-status" role="status" aria-live="polite"></span>
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title" class="contact-title">Building robots?<br>Let's talk.</h2>
+          <p class="lead">I'm looking for electrical, embedded and robotics hardware roles in California. The fastest way to reach me is email.</p>
+          <div class="contact-email">
+            <a href="mailto:kushagra.dashora1112@gmail.com" class="email-link">kushagra.dashora1112@gmail.com</a>
+            <button type="button" class="btn btn-ghost btn-small" id="copy-email" data-email="kushagra.dashora1112@gmail.com">Copy email</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/kushagra-dashora/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/kdashora" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank" rel="noopener">Résumé</a></li>
+          </ul>
         </div>
-        <ul class="contact-links">
-          <li><a href="https://www.linkedin.com/in/kushagra-dashora/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/kdashora" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1OWxG6ZbzsgYc5_ek-QxsQkgf3jMPTHDi?usp=drive_link" target="_blank" rel="noopener">Résumé</a></li>
-        </ul>
+        <figure class="scope">
+          <div class="scope-screen"><canvas id="scope" aria-hidden="true"></canvas></div>
+          <figcaption><span class="hint-fine">Move your cursor to tune the scope. Click to change the waveform.</span><span class="hint-touch">Drag on the scope to tune it. Tap to change the waveform.</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>

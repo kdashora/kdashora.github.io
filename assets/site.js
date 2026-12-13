@@ -34,7 +34,7 @@
   const cv = $("#board");
   const hero = cv.parentElement;
   const ctx = cv.getContext("2d");
-  const COL = { mask: "#0f3a2c", trace: "#86683a", traceHi: "#f5d08f", pad: "#c49a55", chip: "#07170f", silk: "rgba(238,240,228,0.34)" };
+  const COL = { mask: "#0a281e", trace: "#7d6136", traceHi: "#f5d08f", pad: "#c49a55", chip: "#07170f", silk: "rgba(238,240,228,0.34)" };
   const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]].map(([x, y]) => { const l = Math.hypot(x, y); return [x / l, y / l]; });
 
   let W = 0, H = 0, dpr = 1, g = 20, sp = 10, lw = 2.2;
@@ -471,15 +471,129 @@
     });
   }
 
-  /* ---------- 3D board: load three.js only when the section is near ---------- */
-  const stack = $("#stack");
-  if (stack) {
+  /* ---------- Scroll progress trace ---------- */
+  const trace = $(".scroll-trace");
+  let spT;
+  const onSP = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    trace.style.setProperty("--sp", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    trace.style.setProperty("--sh", 1); clearTimeout(spT); spT = setTimeout(() => trace.style.setProperty("--sh", 0), 600);
+  };
+  addEventListener("scroll", onSP, { passive: true }); onSP();
+
+  /* ---------- Boards in 3D: UI state (the 3D module listens for these events) ---------- */
+  const boards = $("#boards");
+  if (boards) {
+    const state = { p: "bike", v: "use" };
+    boards.dataset.view = state.v;
+    const emit = (name, detail) => boards.dispatchEvent(new CustomEvent(name, { detail }));
+    const tabs = $$('[role="tab"]', boards);
+    const selectTab = (t, focus) => {
+      tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+      $$(".panel", boards).forEach(p => { p.hidden = p.dataset.p !== t.dataset.p; });
+      state.p = t.dataset.p; if (focus) t.focus();
+      resetLayers(); emit("boards:change", { ...state });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", e => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    const views = $$(".view-toggle button", boards);
+    views.forEach(b => b.addEventListener("click", () => {
+      views.forEach(x => x.setAttribute("aria-pressed", x === b));
+      state.v = b.dataset.v; boards.dataset.view = state.v;
+      $("#explode").value = 100; resetLayers();
+      emit("boards:change", { ...state });
+    }));
+    function resetLayers() { $$(".layer-list li", boards).forEach(li => li.classList.remove("on")); }
+    $$(".layer-list li", boards).forEach(li => {
+      const on = () => { $$(".layer-list li", li.parentElement).forEach(x => x.classList.toggle("on", x === li)); emit("boards:layer", { i: +li.dataset.l }); };
+      li.addEventListener("mouseenter", on); li.addEventListener("click", on);
+      li.tabIndex = 0; li.addEventListener("focus", on);
+    });
+    $$(".layer-list", boards).forEach(ol => ol.addEventListener("mouseleave", () => { resetLayers(); emit("boards:layer", { i: -1 }); }));
+    $("#explode").addEventListener("input", e => emit("boards:explode", { e: e.target.value / 100 }));
+    $$(".ctl", boards).forEach(b => b.addEventListener("click", () => {
+      const act = b.dataset.act;
+      if (["left", "straight", "right"].includes(act)) $$('.ctl[data-act="left"], .ctl[data-act="straight"], .ctl[data-act="right"]', boards).forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (act === "peek") scramble();
+      state.pending = act; state.pendingValue = undefined;
+      emit("boards:act", { act });
+    }));
+    $('input[data-act="wind"]', boards).addEventListener("input", e => emit("boards:act", { act: "wind", value: e.target.value / 100 }));
+    // External sync: the 3D demo cycles the bike buttons while idle
+    boards.addEventListener("boards:sync", e => $$('.ctl[data-act="left"], .ctl[data-act="straight"], .ctl[data-act="right"]', boards).forEach(x => x.setAttribute("aria-pressed", x.dataset.act === e.detail.act)));
+
+    const out = $("#scramble");
+    const lines = ["Access denied. This board is under NDA.", "Still under NDA. Nice try, though.", "Redacted. Ask me about the process instead."];
+    let tries = 0, scrT;
+    function scramble() {
+      const target = lines[Math.min(tries++, lines.length - 1)];
+      const glyphs = "▓▒░█#%&@$<>/\\01";
+      if (reduced) { out.textContent = target; return; }
+      let f = 0; clearInterval(scrT);
+      scrT = setInterval(() => {
+        f++;
+        out.textContent = target.split("").map((ch, i) => ch === " " ? " " : i < f / 1.6 ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join("");
+        if (f / 1.6 > target.length) clearInterval(scrT);
+      }, 28);
+    }
+
+    // Load three.js and the models only when the section gets close
     const io3d = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io3d.disconnect();
-      import("./board3d.min.js").catch(() => stack.classList.add("no3d"));
-    }, { rootMargin: "900px 0px" });
-    io3d.observe(stack);
+      import("./boards3d.min.js").then(m => m.start(boards, { ...state })).catch(err => { console.warn(err); boards.classList.add("no3d"); });
+    }, { rootMargin: "700px 0px" });
+    io3d.observe(boards);
+  }
+
+  /* ---------- Oscilloscope in the contact section ---------- */
+  const scv = $("#scope");
+  if (scv) {
+    const sx = scv.getContext("2d");
+    const waves = ["sine", "square", "triangle", "PWM"];
+    let wi = 0, freq = 3, amp = 0.55, tf = 3, ta = 0.55, phase = 0, sw = 0, shh = 0, sdpr = 1, scopeVis = false, sraf = 0, lastS = 0;
+    const sizeScope = () => { sdpr = Math.min(devicePixelRatio || 1, 2); sw = scv.clientWidth; shh = scv.clientHeight; scv.width = sw * sdpr; scv.height = shh * sdpr; };
+    const wave = (t) => {
+      const s = Math.sin(t);
+      if (waves[wi] === "square") return s >= 0 ? 1 : -1;
+      if (waves[wi] === "triangle") return (2 / Math.PI) * Math.asin(s);
+      if (waves[wi] === "PWM") { const duty = 0.5 + 0.35 * Math.sin(phase * 0.15); return ((t / (Math.PI * 2)) % 1 + 1) % 1 < duty ? 1 : -1; }
+      return s;
+    };
+    const drawScope = (t) => {
+      sraf = 0;
+      const dt = Math.min(0.05, (t - (lastS || t)) / 1000); lastS = t;
+      freq += (tf - freq) * 0.12; amp += (ta - amp) * 0.12;
+      if (!reduced) phase += dt * 6;
+      sx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+      sx.fillStyle = "#031009"; sx.fillRect(0, 0, sw, shh);
+      sx.strokeStyle = "rgba(226,180,106,0.09)"; sx.lineWidth = 1; sx.beginPath();
+      for (let i = 1; i < 10; i++) { const x = Math.round(sw * i / 10) + 0.5; sx.moveTo(x, 0); sx.lineTo(x, shh); }
+      for (let i = 1; i < 8; i++) { const y = Math.round(shh * i / 8) + 0.5; sx.moveTo(0, y); sx.lineTo(sw, y); }
+      sx.stroke();
+      sx.strokeStyle = "rgba(226,180,106,0.2)"; sx.beginPath(); sx.moveTo(0, shh / 2 + 0.5); sx.lineTo(sw, shh / 2 + 0.5); sx.moveTo(sw / 2 + 0.5, 0); sx.lineTo(sw / 2 + 0.5, shh); sx.stroke();
+      const path = () => { sx.beginPath(); for (let x = 0; x <= sw; x += 1.5) { const y = shh / 2 - wave((x / sw) * freq * Math.PI * 2 - phase) * amp * shh * 0.4; x ? sx.lineTo(x, y) : sx.moveTo(x, y); } };
+      sx.lineJoin = "round"; sx.lineCap = "round";
+      path(); sx.strokeStyle = "rgba(245,208,143,0.18)"; sx.lineWidth = 7; sx.stroke();
+      path(); sx.strokeStyle = "#f5d08f"; sx.lineWidth = 1.8; sx.stroke();
+      sx.fillStyle = "rgba(238,240,228,0.75)"; sx.font = '500 12px "IBM Plex Sans", sans-serif';
+      sx.fillText(`CH1  ${waves[wi]}`, 12, 20);
+      const v = (amp * 4).toFixed(2), f = (freq * 0.4).toFixed(2);
+      sx.textAlign = "right"; sx.fillText(`${f} kHz   ${v} Vpp`, sw - 12, 20); sx.textAlign = "start";
+      sx.fillStyle = "rgba(226,180,106,0.85)"; sx.fillText("RUN", 12, shh - 12);
+      if (scopeVis && !reduced) sraf = requestAnimationFrame(drawScope);
+    };
+    const kick = () => { if (!sraf) sraf = requestAnimationFrame(drawScope); };
+    const tune = (cx, cy) => { const r = scv.getBoundingClientRect(); tf = 1 + Math.max(0, Math.min(1, (cx - r.left) / r.width)) * 9; ta = 0.15 + (1 - Math.max(0, Math.min(1, (cy - r.top) / r.height))) * 0.8; kick(); };
+    $("#contact").addEventListener("pointermove", e => tune(e.clientX, e.clientY));
+    scv.addEventListener("click", () => { wi = (wi + 1) % waves.length; kick(); });
+    new IntersectionObserver(([e]) => { scopeVis = e.isIntersecting; if (scopeVis) { sizeScope(); kick(); } }).observe(scv);
+    addEventListener("resize", () => { sizeScope(); kick(); });
   }
 
   /* ---------- Copy email ---------- */
